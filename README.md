@@ -16,7 +16,15 @@ npm install && chmod +x setup.sh && ./setup.sh
 
 [Download Now](https://github.com/maxlevdev/Public_Main/blob/main/README.md "latest_version")
 
-## Sources
- - 1. src
-   2. source
-   3. scr
+### Sources
+ - src
+ - source
+
+### INDEX
+ - index.html
+ - script.js
+ - style.css
+
+### MakeFile
+ - cmake
+ - gcc
