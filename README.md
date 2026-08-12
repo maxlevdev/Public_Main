@@ -17,8 +17,10 @@ npm install && chmod +x setup.sh && ./setup.sh
 ```
 
 ---
+---
 
 ## Fast Download
 
-[Download Now](https://github.com/maxlevdev/Public_Main.git "latest_version")
+[Download Now](https://github.com/maxlevdev/Public_Main/main/README.md "latest_version")
+
 
