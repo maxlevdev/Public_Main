@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/project/workspace/Public_Main/home/rust-enginering/target/debug/rust-enginering: /data/data/com.termux/files/home/project/workspace/Public_Main/home/rust-enginering/src/main.rs
