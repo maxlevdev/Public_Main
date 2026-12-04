@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warm Chat</title>
+  <style>
+    :root {
+      --bg: #fff7f0;
+      --panel: #ffffff;
+      --line: #f0d8c7;
+      --text: #3d2c25;
+      --muted: #8a6b5c;
+      --accent: #ff8a65;
+      --accent2: #ffd3c2;
+      --shadow: 0 12px 30px rgba(163, 103, 71, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fffdfb 0%, var(--bg) 55%, #fdebe1 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: min(1000px, 100%);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(240,216,199,0.9);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .side {
+      padding: 22px;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,138,101,0.12);
+    }
+
+    .btn {
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), #ffb08e);
+      color: white;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-height: 76vh;
+    }
+
+    .topbar {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .room {
+      display: grid;
+      gap: 4px;
+    }
+
+    .room strong {
+      font-size: 18px;
+    }
+
+    .room span,
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: white;
+      box-shadow: 0 8px 18px rgba(163, 103, 71, 0.06);
+      word-break: break-word;
+    }
+
+    .msg.me {
+      margin-left: auto;
+      background: #fff6f1;
+      border-color: #ffd8c6;
+    }
+
+    .msg .meta {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .msg .name {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .system {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+
+    .typing {
+      min-height: 24px;
+      padding: 0 18px 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .composer {
+      padding: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      background: rgba(255,255,255,0.7);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 14px;
+      outline: none;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .row input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,138,101,0.12);
+    }
+
+    .send {
+      white-space: nowrap;
+      min-width: 96px;
+      border: 0;
+      border-radius: 14px;
+      background: #3d2c25;
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .main {
+        min-height: 66vh;
+      }
+      .msg {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="card side">
+      <h1 class="title">Warm Chat</h1>
+      <p class="subtitle">
+        가볍고 따뜻한 느낌의 익명 채팅방입니다.<br>
+        메시지는 서버 메모리에서만 잠깐 보관되고, 재시작하면 사라집니다.
+      </p>
+
+      <div class="field">
+        <label for="nickname">닉네임</label>
+        <input id="nickname" type="text" maxlength="20" placeholder="예: 재원" />
+      </div>
+
+      <button class="btn" id="applyName">이름 적용</button>
+
+      <div class="hint">
+        Enter로 전송됩니다.<br>
+        새로고침하면 다시 접속합니다.<br>
+        기록 저장이 필요하면 DB를 붙이면 됩니다.
+      </div>
+    </section>
+
+    <section class="card main">
+      <div class="topbar">
+        <div class="room">
+          <strong>채팅방</strong>
+          <span>Node.js + Socket.IO</span>
+        </div>
+        <div class="status" id="status">연결 중...</div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+      <div class="typing" id="typing"></div>
+
+      <form class="composer" id="chatForm">
+        <div class="row">
+          <input id="message" type="text" maxlength="500" placeholder="메시지를 입력하세요..." autocomplete="off" />
+          <button class="send" type="submit">보내기</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    const messages = document.getElementById("messages");
+    const typing = document.getElementById("typing");
+    const statusEl = document.getElementById("status");
+    const chatForm = document.getElementById("chatForm");
+    const messageInput = document.getElementById("message");
+    const nicknameInput = document.getElementById("nickname");
+    const applyNameBtn = document.getElementById("applyName");
+
+    let myName = "";
+    let typingTimer = null;
+    let isTyping = false;
+
+    function scrollToBottom() {
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function addSystem(text) {
+      const div = document.createElement("div");
+      div.className = "system";
+      div.textContent = text;
+      messages.appendChild(div);
+      scrollToBottom();
+    }
+
+    function addMessage({ name, text, time }) {
+      const div = document.createElement("div");
+      div.className = "msg";
+
+      if (name === myName) div.classList.add("me");
+
+      div.innerHTML = `
+        <div class="meta">
+          <span class="name"></span>
+          <span>${time || ""}</span>
+        </div>
+        <div class="body"></div>
+      `;
+
+      div.querySelector(".name").textContent = name;
+      div.querySelector(".body").textContent = text;
+
+      messages.appendChild(div);
+      scrollToBottom();
+    }
+
+    socket.on("connect", () => {
+      statusEl.textContent = "연결됨";
+    });
+
+    socket.on("disconnect", () => {
+      statusEl.textContent = "연결 끊김";
+      typing.textContent = "";
+    });
+
+    socket.on("system", (data) => {
+      if (data.type === "welcome") {
+        addSystem(data.text);
+      } else {
+        addSystem(data.text);
+      }
+    });
+
+    socket.on("chat message", (data) => {
+      addMessage(data);
+    });
+
+    socket.on("typing", ({ name, isTyping: nowTyping }) => {
+      if (!nowTyping) {
+        if (typing.textContent.includes(name)) typing.textContent = "";
+        return;
+      }
+      if (name === myName) return;
+      typing.textContent = `${name} 님이 입력 중...`;
+    });
+
+    applyNameBtn.addEventListener("click", () => {
+      const name = nicknameInput.value.trim();
+      if (!name) return;
+      myName = name;
+      socket.emit("set nickname", name);
+      nicknameInput.blur();
+    });
+
+    nicknameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") applyNameBtn.click();
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      socket.emit("chat message", text);
+      messageInput.value = "";
+      socket.emit("typing", false);
+      isTyping = false;
+      typing.textContent = "";
+    });
+
+    messageInput.addEventListener("input", () => {
+      if (!isTyping) {
+        socket.emit("typing", true);
+        isTyping = true;
+      }
+
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        socket.emit("typing", false);
+        isTyping = false;
+      }, 700);
+    });
+
+    messageInput.addEventListener("keydown", () => {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        socket.emit("typing", false);
+        isTyping = false;
+      }, 700);
+    });
+
+    // 기본 이름 안내
+    addSystem("닉네임을 바꾸고 바로 대화를 시작할 수 있습니다.");
+  </script>
+</body>
+</html>

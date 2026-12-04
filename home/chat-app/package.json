@@ -1,0 +1,13 @@
+{
+  "name": "warm-chat",
+  "version": "1.0.0",
+  "description": "Simple warm chat server with Node.js and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
