@@ -1,7 +1,7 @@
 # All Public Repo
 
 <p>This repo shows</p>
-| main | public | game |
+
 |:---:|:---:|:---:|
 | **my game** | *Server* | `pwd` |
 
@@ -18,7 +18,7 @@ npm install && chmod +x setup.sh && ./setup.sh
 
 ## Fast Download
 
-[Download Now](https://github.com/maxlevdev/Public_Main/blob/main/README.md "latest_version")
+[Download Now](https://github.com/maxlevdev/Public_Main/archive/refs/heads/main.zip)
 
 ### Sources
  - src
